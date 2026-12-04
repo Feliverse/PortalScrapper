@@ -17,7 +17,7 @@ con los cambios detectados frente al snapshot anterior.
 Instalación:
 
 ```powershell
-py -m pip install requests openpyxl
+py -m pip install -r "C:\ruta\al\proyecto\requirements.txt"
 ```
 
 ## Ejecución

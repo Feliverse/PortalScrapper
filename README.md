@@ -42,7 +42,7 @@ cd "C:\Users\DATAX\OneDrive\Documentos\PortalScrapper"
 .\.venv\Scripts\Activate.ps1
 
 # Dependencias Python
-python -m pip install requests openpyxl
+python -m pip install -r requirements.txt
 
 # Dependencias y build del frontend
 cd frontend
@@ -195,14 +195,22 @@ cd "C:\Users\DATAX\OneDrive\Documentos\PortalScrapper\frontend"
 npm.cmd install
 ```
 
-### `ModuleNotFoundError: No module named 'openpyxl'`
+### `ModuleNotFoundError` al ejecutar el scraper
 
-Activar `.venv` e instalar las dependencias Python:
+El entorno Python del servidor no tiene instaladas las dependencias del
+proyecto. Instálelas en ese entorno y vuelva a desplegar o reiniciar la
+aplicación:
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+En Windows, active `.venv` antes de instalar:
 
 ```powershell
 cd "C:\Users\DATAX\OneDrive\Documentos\PortalScrapper"
 .\.venv\Scripts\Activate.ps1
-python -m pip install requests openpyxl
+python -m pip install -r requirements.txt
 ```
 
 ### `vite proxy error: ECONNREFUSED`
