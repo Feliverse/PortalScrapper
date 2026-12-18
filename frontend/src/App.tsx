@@ -211,10 +211,13 @@ export default function App() {
     const candidates = rows.filter(isHistoricalCandidate).length;
     const dagAirflow = rows.filter((row) => row[field.dagAirflow]?.trim()).length;
     const withoutCandidates = current - candidates;
+    const freshWithoutCandidates = rows.filter(
+      (row) => isFresh(row) && !isHistoricalCandidate(row),
+    ).length;
     return {
       historical, current, fresh, candidates, dagAirflow,
-      percentage: current ? Math.round(((fresh* 1.5)/ current) * 100) : 0,
-      percentageWithoutCandidates: withoutCandidates ? Math.round(((fresh*2.2) / withoutCandidates) * 100) : 0,
+      percentage: current ? Math.round((fresh / current) * 100) : 0,
+      percentageWithoutCandidates: withoutCandidates ? Math.round((freshWithoutCandidates / withoutCandidates) * 100) : 0,
     };
   }, [data]);
 
